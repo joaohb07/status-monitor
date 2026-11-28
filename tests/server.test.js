@@ -133,6 +133,7 @@ describe('Home-Lab Status Monitor API, Assets & Telemetry', () => {
     assert.equal(deploys['task-app'].conclusion, 'success');
     assert.equal(deploys['weather-app'].sha, 'a1b2c3d');
     assert.equal(deploys['status-monitor'].sha, 'a1b2c3d');
+    assert.equal(deploys['etl-job-market-pipeline'].sha, 'a1b2c3d');
   });
 
   it('reads GPU metrics from the mounted telemetry file when present', async () => {
@@ -178,6 +179,6 @@ describe('Home-Lab Status Monitor API, Assets & Telemetry', () => {
     assert.ok(Array.isArray(body.history));
     assert.ok(typeof body.deploys === 'object');
     assert.ok(Array.isArray(body.containers));
-    assert.equal(body.probes.length, 3);
+    assert.equal(body.probes.length, 4);
   });
 });
