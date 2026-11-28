@@ -27,6 +27,12 @@ const DEPLOY_REPOS = [
   { key: 'status-monitor', owner: 'joaohb07', repo: 'status-monitor', workflow: 'deploy.yml' },
   { key: 'task-app', owner: 'joaohb07', repo: 'task-app', workflow: 'deploy.yml' },
   { key: 'weather-app', owner: 'joaohb07', repo: 'weather-app', workflow: 'deploy.yml' },
+  {
+    key: 'etl-job-market-pipeline',
+    owner: 'joaohb07',
+    repo: 'etl-job-market-pipeline',
+    workflow: 'deploy.yml',
+  },
 ];
 
 app.use('/api', (req, res, next) => {
@@ -319,6 +325,12 @@ app.get('/api/status', async (_req, res) => {
       probeEndpoint('Nginx Proxy Manager', 'http://nginx-proxy-manager:81', null, null),
       probeEndpoint('Task App', 'http://task-app:3000/', '/task-app/', 'task-app'),
       probeEndpoint('Weather App', 'http://weather-app:3000/', '/weather-app/', 'weather-app'),
+      probeEndpoint(
+        'Job Market ETL Dashboard',
+        'http://job-market-dashboard:3000/',
+        '/etl-dashboard/',
+        'etl-job-market-pipeline'
+      ),
     ]),
     getLatestDeploys(),
   ]);
